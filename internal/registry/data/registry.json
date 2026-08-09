@@ -1,0 +1,6 @@
+{
+  "pgx": "github.com/jackc/pgx",
+  "gin": "github.com/gin-gonic/gin",
+  "gorm": "gorm.io/gorm",
+  "uuid": "github.com/google/uuid"
+}
