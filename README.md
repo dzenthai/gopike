@@ -48,7 +48,7 @@ Put the binary somewhere on your `PATH`:
 
 ```bash
 # system-wide
-sudo install -m 0755 gopike /usr/local/bin/gopike
+sudo install -m 0755 ./bin/gopike /usr/local/bin/gopike
 
 # or just for your user
 mkdir -p ~/.local/bin
