@@ -6,8 +6,8 @@ import (
 	"os/exec"
 	"strings"
 
-	"gopike/internal/registry"
-	"gopike/internal/resolver"
+	"github.com/dzenthai/gopike/internal/registry"
+	"github.com/dzenthai/gopike/internal/resolver"
 )
 
 func main() {
