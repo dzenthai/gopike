@@ -2,5 +2,7 @@
   "pgx": "github.com/jackc/pgx",
   "gin": "github.com/gin-gonic/gin",
   "gorm": "gorm.io/gorm",
-  "uuid": "github.com/google/uuid"
+  "uuid": "github.com/google/uuid",
+  "bcrypt": "golang.org/x/crypto/bcrypt",
+  "real-ip": "github.com/realclientip/realclientip-go"
 }
