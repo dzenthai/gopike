@@ -7,9 +7,11 @@ gopike uuid          →  go get github.com/google/uuid
 gopike pgx:v5.7.0    →  go get github.com/jackc/pgx/v5@v5.7.0
 ```
 
+The name is **go** + **Pike** - after [Rob Pike](https://en.wikipedia.org/wiki/Rob_Pike), one of the creators of Go.
+
 ## What problem it solves
 
-Go module paths are fully qualified URLs. That's a deliberate design choice — it gives Go a global namespace with no central registry and nothing to squat on — but it means adding a dependency involves typing (or looking up) something like `github.com/jackc/pgx/v5` correctly, major-version suffix included.
+Go module paths are fully qualified URLs. That's a deliberate design choice - it gives Go a global namespace with no central registry and nothing to squat on - but it means adding a dependency involves typing (or looking up) something like `github.com/jackc/pgx/v5` correctly, major-version suffix included.
 
 `gopike` keeps a JSON map of short aliases to module paths, resolves the alias, and hands the result to `go get`. The major-version suffix is derived from the version you ask for, so you don't have to remember whether a module is on `/v4` or `/v5`.
 
@@ -24,38 +26,38 @@ gopike <alias>:<version>
 
 Examples:
 
-| Command             | Runs                                    |
-|---------------------|-----------------------------------------|
-| `gopike uuid`       | `go get github.com/google/uuid`         |
-| `gopike gin`        | `go get github.com/gin-gonic/gin`       |
+| Command | Runs |
+| --- | --- |
+| `gopike uuid` | `go get github.com/google/uuid` |
+| `gopike gin` | `go get github.com/gin-gonic/gin` |
 | `gopike pgx:v5.7.0` | `go get github.com/jackc/pgx/v5@v5.7.0` |
 
 Output from `go get` is streamed straight through, so downloads and errors look exactly as they normally would.
 
 ## Installation
 
-You need Go installed. There are no prebuilt binaries yet — grab the source and build it.
+You need Go installed. There are no prebuilt binaries yet - grab the source and build it.
 
 ### Linux / macOS
 
 ```bash
 git clone https://github.com/dzenthai/gopike.git
 cd gopike
-go build -o ./bin/gopike ./cmd/gopike
+go build -o gopike ./cmd/gopike
 ```
 
 Put the binary somewhere on your `PATH`:
 
 ```bash
 # system-wide
-sudo install -m 0755 ./bin/gopike /usr/local/bin/gopike
+sudo install -m 0755 gopike /usr/local/bin/gopike
 
 # or just for your user
 mkdir -p ~/.local/bin
-install -m 0755 ./bin/gopike ~/.local/bin/gopike
+install -m 0755 gopike ~/.local/bin/gopike
 ```
 
-If you used `~/.local/bin`, make sure it's on your `PATH` — add `export PATH="$HOME/.local/bin:$PATH"` to `~/.bashrc` or `~/.zshrc` and open a new shell.
+If you used `~/.local/bin`, make sure it's on your `PATH` - add `export PATH="$HOME/.local/bin:$PATH"` to `~/.bashrc` or `~/.zshrc` and open a new shell.
 
 Check it worked:
 
@@ -69,17 +71,14 @@ gopike uuid
 ```powershell
 git clone https://github.com/dzenthai/gopike.git
 cd gopike
-go build -o ./bin/gopike.exe .\cmd\gopike
+go build -o gopike.exe .\cmd\gopike
 ```
 
 ```powershell
 $dir = "$env:USERPROFILE\bin"
 New-Item -ItemType Directory -Force -Path $dir
-
-Move-Item .\bin\gopike.exe $dir -Force
-
-$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
-[Environment]::SetEnvironmentVariable('Path', "$userPath;$dir", 'User')
+Move-Item .\gopike.exe $dir -Force
+[Environment]::SetEnvironmentVariable("Path", "$([Environment]::GetEnvironmentVariable('Path','User'));$dir", "User")
 ```
 
 The `PATH` change applies to **new** terminals only. Open a fresh one, then:
@@ -91,7 +90,7 @@ gopike uuid
 
 ### Shortcut
 
-If `$(go env GOPATH)/bin` is already on your `PATH` — it usually is if you've installed Go tools before — one command does the whole job:
+If `$(go env GOPATH)/bin` is already on your `PATH` - it usually is if you've installed Go tools before - one command does the whole job:
 
 ```bash
 go build -o "$(go env GOPATH)/bin/gopike" ./cmd/gopike
@@ -103,7 +102,7 @@ go build -o "$(go env GOPATH)\bin\gopike.exe" .\cmd\gopike
 
 ## Adding your own libraries
 
-Aliases live in [`internal/registry/data/registry.json`](internal/registry/data/registry.json). It's a flat JSON object — alias on the left, module path on the right:
+Aliases live in [`internal/registry/data/registry.json`](internal/registry/data/registry.json). It's a flat JSON object - alias on the left, module path on the right:
 
 ```json
 {
@@ -134,15 +133,13 @@ The rebuild is required: the registry is compiled into the binary with `go:embed
 **Write the path without the major-version suffix.** `gopike` adds `/v2`, `/v5`, and so on based on the version you ask for.
 
 ```json
-{
-"bcrypt": "golang.org/x/crypto/bcrypt"
-}
+"pgx": "github.com/jackc/pgx"
 ```
 
 - `gopike pgx:v5.7.0` → tries `github.com/jackc/pgx/v5@v5.7.0`
 - `gopike pgx:v4.18.0` → tries `github.com/jackc/pgx/v4@v4.18.0`
 
-Before running `go get`, gopike checks whether the suffixed path actually exists (via `go list -m`) and falls back to the bare path if it doesn't — which covers modules that never adopted the `/vN` convention or that use `+incompatible`.
+Before running `go get`, gopike checks whether the suffixed path actually exists (via `go list -m`) and falls back to the bare path if it doesn't - which covers modules that never adopted the `/vN` convention or that use `+incompatible`.
 
 Aliases should be short and unambiguous to *you*. Names like `db` or `cache` are convenient right up until you want a second one; prefer the library's own name.
 
@@ -155,4 +152,4 @@ Aliases should be short and unambiguous to *you*. Names like `db` or `cache` are
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
